@@ -1,0 +1,38 @@
+[prefix] [ReaderName] [WriterName]
+
+---------------------------------------------------------------
+<<minimum text editer>>
+[layer 1] VFS/URI : File://User//x.txt
+[layer 2] Binary     (Raw Bytes)
+[layer 3] Encoding   (UTF8/16/Shift-JIS ...)
+[layer 4] Text Buffer(行管理, Undo/Redo)
+
+<<library>>
+libvfs      -> URI / mount / ReaderRegisty / WriterRgistry
+libbinary   -> Raw I/O, mmap, バイト列管理
+libencoding -> UTF8/16/32, Shift-JIS, BOM, 改行コード
+libtextbuf  -> TextBuffer, Undo/Redo, 行管理, 差分
+
+[依存方向] libtextbuf -> libencoding -> libbinary -> libvfs
+
+---------------------------------------------------------------
+URI -> "FilePathの場合"
+
+
+path = VFSCoreSettingfile.txt
+
+VFSCoreSetting
+    - addMount(prefix, readerName, writerName)
+        - VFSCore::mount(prefix, readerName, writerName)
+
+    - remeveMount(prefix)
+        - VFSCore::unmount(prefix)
+
+    - save(path)
+        - VFSCoreManager::save(path)
+
+    - load(path)
+        - VFSCoreManager::load(path)
+
+    - list()
+        - VFSCore::mounts()

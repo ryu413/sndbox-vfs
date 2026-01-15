@@ -1,0 +1,45 @@
+# --- Build artifacts ---
+build/
+bin/
+obj/
+out/
+dist/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+
+docs/memo.txt
+
+# --- CMake ---
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# --- VS Code ---
+.vscode/
+# ただし、必要な設定だけ残したい場合は .vscode/ を消して
+# settings.json など個別に指定してもOK
+.clang-format
+
+# --- Logs ---
+*.log
+
+# --- OS / Editor junk ---
+.DS_Store
+Thumbs.db
+
+# --- Temporary files ---
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# --- Test outputs ---
+test_output/

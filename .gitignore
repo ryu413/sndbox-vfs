@@ -13,7 +13,8 @@ dist/
 *.a
 *.lib
 
-docs/memo.txt
+docs/
+memo.txt
 
 # --- CMake ---
 CMakeFiles/

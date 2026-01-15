@@ -1,0 +1,27 @@
+// folder構成
+
+include/
+    ├─ vfs_core.hpp            // Rooting API
+    ├─ vfs_core_manager.hpp    // Persistence API
+    ├─ vfs_core_setting.hpp    // UserInterface layer
+    ├─ vfs_core_reader.hpp     // abstruct class
+    ├─ vfs_core_writer.hpp     // abstruct class
+    │
+    ├─ registry/
+    │   ├─ reader_registry.hpp
+    │   └─ writer_registry.hpp
+    │
+    └─ providers/                // default case
+        ├─ file_reader.hpp    // VFSCoreReaderを継承
+        └─ file_writer.hpp    // VFSCoreWriterを継承
+src/
+    ├─ vfs_core.cpp
+    ├─ vfs_core_manager.cpp
+    ├─ vfs_core_expect.cpp
+    ├─ vfs_core_setting.cpp
+    ├─ vfs_core_reader.cpp
+    ├─ vfs_core_writer.cpp
+    ├─ reader_registry.cpp
+    ├─ writer_registry.cpp
+    ├─ file_reader.cpp
+    └─ file_writer.cpp
